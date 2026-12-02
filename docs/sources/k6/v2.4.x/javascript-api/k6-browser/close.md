@@ -5,7 +5,7 @@ description: 'Browser module: close method'
 
 # close()
 
-Closes the connection to the browser, along with all of its [BrowserContext](https://grafana.com/docs/k6/<K6_VERSION>/javascript-api/k6-browser/browsercontext)s and [Page](https://grafana.com/docs/k6/<K6_VERSION>/javascript-api/k6-browser/page)s.
+Closes the connection to the browser, along with the [BrowserContext](https://grafana.com/docs/k6/<K6_VERSION>/javascript-api/k6-browser/browsercontext) and [Page](https://grafana.com/docs/k6/<K6_VERSION>/javascript-api/k6-browser/page) objects that k6 created through it. k6 doesn't affect tabs and contexts that already existed in the browser.
 
 {{< admonition type="note" >}}
 
@@ -15,7 +15,7 @@ This method is only available on a browser returned by [`chromium.connectOverCDP
 
 Calling this method is optional. k6 closes the connection at the end of the iteration either way, so use `close()` only when you want to release it earlier. Closing an already closed browser is a no-op.
 
-Since you manage the browser, closing the connection doesn't stop the browser itself, which keeps running and stays available to later iterations.
+Because you manage the browser, closing the connection doesn't stop the browser itself, which keeps running and stays available to later iterations. To stop the browser, use the API of the tool or provider that started it.
 
 Using the browser after you close it throws an error, so treat `close()` as the last thing you do with it.
 
