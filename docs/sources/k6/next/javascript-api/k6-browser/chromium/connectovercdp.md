@@ -31,6 +31,10 @@ k6 manages the connection for you and closes it at the end of the iteration, the
 
 Closing the connection doesn't stop the browser itself. You own its lifecycle, so it keeps running.
 
+Each [`browser.newPage()`](https://grafana.com/docs/k6/<K6_VERSION>/javascript-api/k6-browser/newpage) call opens the page in its own isolated browser context. k6 doesn't use the tabs, cookies, or storage that already exist in the browser. When the connection closes, the browser discards the context that k6 created. Tabs that were open before k6 connected stay open, and no state carries over between iterations.
+
+To stop the browser or keep its saved profile for later runs, use the API of the tool or provider that started it, for example, in [`teardown()`](https://grafana.com/docs/k6/<K6_VERSION>/using-k6/test-lifecycle).
+
 ### Examples
 
 #### Connect to a local browser
@@ -64,7 +68,7 @@ CDP_WS_URL=ws://localhost:9222/devtools/browser/<BROWSER_ID> k6 run script.js
 
 #### Connect to a browser provider
 
-When a third-party provider creates the browser session, request the endpoint once in `setup()` and share it with every iteration:
+When a third-party provider creates the browser session, request the endpoint once in `setup()` and share it with every iteration. Because closing the k6 connection doesn't end the provider's session, release the session in `teardown()` through the provider's API:
 
 <!-- md-k6:skip -->
 
@@ -74,7 +78,7 @@ import { chromium } from 'k6/browser';
 
 export function setup() {
   const res = http.post('https://provider.example/v1/sessions');
-  return { wsURL: res.json().connectUrl };
+  return { sessionId: res.json().id, wsURL: res.json().connectUrl };
 }
 
 export default async function (data) {
@@ -87,6 +91,11 @@ export default async function (data) {
     await page.close();
     await browser.close();
   }
+}
+
+export function teardown(data) {
+  // End the session through your provider's API.
+  http.del(`https://provider.example/v1/sessions/${data.sessionId}`);
 }
 ```
 
