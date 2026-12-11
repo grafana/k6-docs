@@ -8,7 +8,7 @@ weight: 90
 
 The `k6 x agent` command scaffolds an AI-assisted k6 testing workflow in your project. A single invocation drops portable [`SKILL.md`](https://docs.claude.com/en/docs/agents/skills) bundles into your editor's expected locations and registers the k6 MCP server in your editor's MCP configuration — so you don't have to author MCP client configuration by hand.
 
-`k6 x agent` is a [subcommand extension](../../extensions/create/subcommand-extensions/) shipped with k6. The first time you run it, k6 transparently fetches the extension; subsequent invocations start immediately.
+`k6 x agent` is a [subcommand extension](../../../extensions/create/subcommand-extensions/) shipped with k6. The first time you run it, k6 transparently fetches the extension; subsequent invocations start immediately.
 
 ## What `k6 x agent init` does for you
 
