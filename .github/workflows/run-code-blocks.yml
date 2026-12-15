@@ -20,7 +20,7 @@ jobs:
           persist-credentials: false
       - name: Get Changed files
         id: changed-files
-        uses: step-security/changed-files@3dbe17c78367e7d60f00d78ae6781a35be47b4a1 # v45.0.1
+        uses: step-security/changed-files@4f22382816c0c1e409ad3ef837abbb6e44e4da99 # v47.0.6
         with:
           files: |
             docs/sources/k6/next/**/*.md
