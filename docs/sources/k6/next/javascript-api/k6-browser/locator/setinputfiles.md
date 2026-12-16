@@ -5,7 +5,7 @@ description: 'Set or clear the files selected in a file input using a browser lo
 
 # setInputFiles(files[, options])
 
-Sets the files selected in an `<input type="file">` element. The locator must match exactly one element. If it matches more than one, the method throws an error.
+Sets the files selected in an `<input type="file">` element. The locator must match exactly one element. If it matches more than one, the returned promise rejects with a strict mode violation error. If it matches none, the method waits until the timeout.
 
 Each call replaces the current selection. To select multiple files, use an input with the `multiple` attribute. To clear the selection, pass an empty array (`[]`).
 
