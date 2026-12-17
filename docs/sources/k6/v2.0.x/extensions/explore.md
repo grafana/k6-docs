@@ -13,7 +13,7 @@ Extensions can be used to extend the core k6 features to fit your performance-te
 
 These are extensions owned and maintained by Grafana Labs, with support for a wide range of versions.
 
-{{< docs/k6/official-extensions >}}
+{{< docs/k6/official-extensions registry="v2" >}}
 
 ## Community extensions
 
@@ -25,7 +25,7 @@ We're working on a process for community folks to submit their extensions.
 
 {{< /admonition >}}
 
-{{< docs/k6/community-extensions >}}
+{{< docs/k6/community-extensions registry="v2" >}}
 
 ## Use extensions
 
