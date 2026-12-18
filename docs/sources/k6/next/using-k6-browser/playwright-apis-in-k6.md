@@ -289,7 +289,7 @@ If k6 is missing an API from Playwright that you need for your test, you can [op
 | Locator | [selectOption](https://grafana.com/docs/k6/<K6_VERSION>/javascript-api/k6-browser/locator/selectoption/) | 🟩 | - |
 | Locator | selectText | 🟥 | None |
 | Locator | [setChecked](https://grafana.com/docs/k6/<K6_VERSION>/javascript-api/k6-browser/locator/setchecked/) | 🟩 | - |
-| Locator | setInputFiles | 🟥 | None |
+| Locator | [setInputFiles](https://grafana.com/docs/k6/<K6_VERSION>/javascript-api/k6-browser/locator/setinputfiles/) | 🟩 | - |
 | Locator | [tap](https://grafana.com/docs/k6/<K6_VERSION>/javascript-api/k6-browser/locator/tap/) | 🟩 | - |
 | Locator | [textContent](https://grafana.com/docs/k6/<K6_VERSION>/javascript-api/k6-browser/locator/textcontent/) | 🟩 | - |
 | Locator | [type](https://grafana.com/docs/k6/<K6_VERSION>/javascript-api/k6-browser/locator/type/) | 🟩 | - |
