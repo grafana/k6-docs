@@ -10,6 +10,13 @@ Sometimes, a scenario can't run the expected number of iterations.
 k6 tracks the number of unsent iterations in a counter metric, `dropped_iterations`.
 The number of dropped iterations can be valuable data when you debug executors or analyze results.
 
+Check `dropped_iterations` alongside the [HTTP metrics](https://grafana.com/docs/k6/<K6_VERSION>/using-k6/metrics/reference/#http) when you review an arrival-rate test.
+For example, suppose every iteration that starts sends one HTTP request and runs to completion.
+The test has no redirects, retries, or other HTTP requests.
+If k6 reports 95 completed iterations and 5 dropped iterations, `http_reqs` is 95.
+If k6 classifies all 95 responses as expected, `http_req_failed` is 0%.
+The 5 dropped iterations never start, so they contribute no samples to `http_req_duration` or `http_req_failed`.
+
 Dropped iterations usually happen for one of two reasons:
 
 - The executor configuration is insufficient.
