@@ -43,13 +43,17 @@ spec:
   script:
     volumeClaim:
       name: 'stress-test-volumeClaim'
-      # test.js should exist inside /test/ folder.
-      # All the js files and directories test.js is importing
-      # should be inside the same directory as well.
+      # test.js must exist at the root of the PVC.
+      # Any files and directories that test.js imports
+      # must be on the same PVC, with paths relative to test.js.
       file: 'test.js'
 ```
 
-The pods will expect to find the script files in the `/test/` folder. If `volumeClaim` fails, that's the first place to check. The latest initializer pod doesn't generate any logs and when it can't find the file, it exits with an error. Refer to [this GitHub issue](https://github.com/grafana/k6-operator/issues/143) for potential improvements.
+With a relative `file` path, such as `test.js` or `suites/smoke.js`, the operator mounts the PVC at `/test/`. The path is relative to the root of the PVC.
+
+With k6 Operator v1.1.1 or later, you can use an absolute path such as `/scripts/test.js`. The operator mounts the PVC at the containing directory (`/scripts/`), and `test.js` must exist at the root of the PVC. Only the filename is looked up on the PVC, so an absolute path can't point to a file in a PVC subdirectory. To run a script from a subdirectory, use a relative path.
+
+If the initializer can't find the script, check that the configured path matches the files on the PVC. Refer to [Troubleshooting](https://grafana.com/docs/k6/<K6_VERSION>/set-up/set-up-distributed-k6/troubleshooting/#an-issue-with-volumeclaim) to inspect the volume with a debug pod.
 
 #### Sample directory structure
 
