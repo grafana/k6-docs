@@ -44,14 +44,16 @@ spec:
     volumeClaim:
       name: 'stress-test-volumeClaim'
       # test.js must exist at the root of the PVC.
-      # All the js files and directories test.js is importing
-      # should be inside the same directory as well.
+      # Any files and directories that test.js imports
+      # must be on the same PVC, with paths relative to test.js.
       file: 'test.js'
 ```
 
-With a relative `file` path, such as `test.js` or `suites/smoke.js`, the Operator mounts the PVC at `/test/`. The path is relative to the root of the PVC.
+With a relative `file` path, such as `test.js` or `suites/smoke.js`, the operator mounts the PVC at `/test/`. The path is relative to the root of the PVC.
 
-With k6 Operator v1.1.1 or later, you can use an absolute path such as `/scripts/test.js`. The Operator mounts the PVC at the containing directory (`/scripts/`), and `test.js` must exist at the root of the PVC. If the initializer cannot find the script, compare the configured path with the files on the PVC.
+With k6 Operator v1.1.1 or later, you can use an absolute path such as `/scripts/test.js`. The operator mounts the PVC at the containing directory (`/scripts/`), and `test.js` must exist at the root of the PVC. Only the filename is looked up on the PVC, so an absolute path can't point to a file in a PVC subdirectory. To run a script from a subdirectory, use a relative path.
+
+If the initializer can't find the script, check that the configured path matches the files on the PVC. Refer to [Troubleshooting](https://grafana.com/docs/k6/<K6_VERSION>/set-up/set-up-distributed-k6/troubleshooting/#an-issue-with-volumeclaim) to inspect the volume with a debug pod.
 
 #### Sample directory structure
 
