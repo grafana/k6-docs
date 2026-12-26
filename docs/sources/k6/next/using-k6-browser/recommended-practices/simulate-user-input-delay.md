@@ -6,27 +6,19 @@ weight: 600
 
 # Simulate user input delay
 
-On this page, you'll learn how to best work with `sleep` in `k6` and the various `wait*` prepended methods available in `k6/browser` to simulate user input delay, wait for navigations, and wait for element state changes. By the end of this page, you should be able to successfully use the correct API where necessary.
+Choose a wait based on what should happen next in your browser test.
 
-{{< admonition type="note" >}}
+- To simulate someone pausing to read a page, use [`await page.waitForTimeout(1000)`](#pagewaitfortimeout) for a one-second pause.
+- To continue when an element becomes visible, use [`locator.waitFor()`](#locatorwaitfor).
+- To continue when the page reaches a particular URL, use [`page.waitForURL()`](#pagewaitforurl).
 
-While using the `sleep` or `page.waitForTimeout` functions to wait for element state changes may seem helpful, it's best to avoid them to prevent flakey tests. Instead, it's better to use the other `wait*` prepended methods listed on this page.
-
-{{< /admonition >}}
+A fixed delay can expire before the page is ready or keep the test waiting after the page is ready.
 
 ## What is `sleep`?
 
-[sleep](https://grafana.com/docs/k6/<K6_VERSION>/javascript-api/k6/sleep) is a first class function built into k6. It's main use is to _"suspend VU execution for the specified duration"_ which is most useful when you want to simulate user input delay, such as:
-
-- Navigating to a page.
-- Sleeping for one second to simulate a user looking for a specific element on the page.
-- Clicking on the element.
-
 {{< admonition type="warning" >}}
 
-`sleep` is a synchronous function that blocks the JavaScript event loop, which means that all asynchronous work will also be suspended until `sleep` completes.
-
-The browser module predominantly provides asynchronous APIs, so it's best to avoid working with `sleep`. Instead, _use the [page.waitForTimeout](#pagewaitfortimeout) function_. Refer to [When to use sleep() and page.waitForTimeout()](https://grafana.com/docs/k6/<K6_VERSION>/using-k6-browser/recommended-practices/sleep-vs-page-wait-for-timeout/) for more details.
+Avoid [`sleep()`](https://grafana.com/docs/k6/<K6_VERSION>/javascript-api/k6/sleep/) in browser tests. It blocks the VU's JavaScript event loop, preventing callbacks and promise continuations from running until the pause ends.
 
 {{< /admonition >}}
 
@@ -325,7 +317,7 @@ export default async function () {
 
 ### page.waitForTimeout
 
-[page.waitForTimeout](https://grafana.com/docs/k6/<K6_VERSION>/javascript-api/k6-browser/page/waitfortimeout) will wait the given amount of time. It's functionally the same as k6's [sleep](#whatissleep), but it's asynchronous, which means it will not block the event loop and allows the background tasks to continue to be worked on.
+[`page.waitForTimeout()`](https://grafana.com/docs/k6/<K6_VERSION>/javascript-api/k6-browser/page/waitfortimeout/) waits for the specified number of milliseconds without blocking the VU's JavaScript event loop. Use it to model a deliberate pause between actions.
 
 ```js
 import { browser } from 'k6/browser';
