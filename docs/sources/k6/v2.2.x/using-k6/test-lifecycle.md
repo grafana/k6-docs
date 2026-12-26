@@ -47,7 +47,7 @@ For examples and implementation details of each stage, refer to the subsequent s
 
 | Test stage      | Purpose                                                       | Example                                                                                 | Called                                                        |
 | --------------- | ------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| **1. init**     | Load local files, import modules, declare lifecycle functions | Open JSON file, Import module                                                           | Once per VU\*                                                 |
+| **1. init**     | Load local files, import modules, declare lifecycle functions | Open JSON file, Import module                                                           | During script loading and VU initialization\*                 |
 | **2. Setup**    | Set up data for processing, share data among VUs              | Call API to start test environment                                                      | Once                                                          |
 | **3. VU code**  | Run the test function, usually `default`                      | Make https requests, validate responses                                                 | Once per iteration, as many times as the test options require |
 | **4. Teardown** | Process result of setup code, stop test environment           | Validate that setup had a certain result, send webhook notifying that test has finished | Once \*\*                                                     |
@@ -60,7 +60,10 @@ For examples and implementation details of each stage, refer to the subsequent s
 
 **The init stage is required**.
 Before the test runs, k6 needs to initialize the test conditions.
-To prepare the test, code in the `init` context runs once per VU.
+k6 evaluates the script to discover its exports and options. It also evaluates the code in the `init` context when it initializes each VU.
+As a result, a top-level `console.log()` can print twice even in a local test with one VU and one iteration. Each VU has its own JavaScript runtime.
+
+Put work that should run once before the VU stage in [`setup()`](#setup-and-teardown-stages). Put work that should run once per iteration in the scenario function, usually `default`.
 
 Some operations that might happen in `init` include the following:
 

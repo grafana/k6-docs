@@ -142,11 +142,9 @@ To merge tags across sources instead of replacing them, enable the `merge-run-ta
 
 ## Code-defined tags
 
-In the case, a user-defined tag with advanced logic for handling which tag to set is required then it's possible doing it by defining the tag from the code.
+Use [`exec.vu.metrics.tags`](https://grafana.com/docs/k6/<K6_VERSION>/javascript-api/k6-execution/#vu) to set a tag on subsequent samples from the current VU. Delete the tag when it no longer applies.
 
-To support advanced tagging workflows, it is also possible to directly set and get them from scripts' code.
-
-[k6/execution.vu.tags](https://grafana.com/docs/k6/<K6_VERSION>/javascript-api/k6-execution/#vu) object's properties can indeed be directly assigned new key/value pairs to define new tags dynamically. This can prove useful, as demonstrated in the following example, to track a container's group from nested groups, and aggregating nested group's sub-metrics.
+In this example, both thresholds select the three requests in the outer group, including the request in the nested group. The final request runs without the `container_group` tag.
 
 <!-- md-k6:skip -->
 
@@ -163,17 +161,18 @@ export const options = {
 };
 
 export default function () {
-  exec.vu.tags.containerGroup = 'main';
-
-  group('main', function () {
-    http.get('https://test.k6.io');
-    group('sub', function () {
+  exec.vu.metrics.tags.container_group = 'main';
+  try {
+    group('main', function () {
       http.get('https://quickpizza.grafana.com/');
+      group('sub', function () {
+        http.get('https://quickpizza.grafana.com/api/headers');
+      });
+      http.get('https://quickpizza.grafana.com/api/json?foo=bar');
     });
-    http.get('https://quickpizza.grafana.com/api/headers');
-  });
-
-  delete exec.vu.tags.containerGroup;
+  } finally {
+    delete exec.vu.metrics.tags.container_group;
+  }
 
   http.get('https://quickpizza.grafana.com/api/delay/3');
 }
@@ -185,7 +184,7 @@ Using the same API, you can also retrieve any already set user-defined or system
 import exec from 'k6/execution';
 
 export default function () {
-  const tag = exec.vu.tags['scenario'];
+  const tag = exec.vu.metrics.tags['scenario'];
   console.log(tag); // default
 }
 ```
