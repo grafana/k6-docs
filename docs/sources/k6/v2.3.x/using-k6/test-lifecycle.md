@@ -223,7 +223,9 @@ However, there are some restrictions.
 
 - You can pass only data (i.e. JSON) between `setup` and the other stages.
   You cannot pass functions.
-- If the data returned by the `setup()` function is large, it will consume more memory.
+- Each VU gets its own copy of the data you return from `setup()`, so a large dataset can consume more memory as you add VUs.
+  For a large, read-only dataset, create a [`SharedArray`](https://grafana.com/docs/k6/<K6_VERSION>/javascript-api/k6-data/sharedarray/) in the init context and access it directly from VU code.
+  If you return it from `setup()`, even inside another object, k6 serializes it and each VU gets a separate array.
 - You cannot manipulate data in the `default()` function, then pass it to the `teardown()` function.
 
 It's best to think that each stage and each VU has access to a fresh "copy" of whatever data the `setup()` function returns.
