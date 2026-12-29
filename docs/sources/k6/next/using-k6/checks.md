@@ -26,7 +26,7 @@ import { check } from 'k6';
 import http from 'k6/http';
 
 export default function () {
-  const res = http.get('http://test.k6.io/');
+  const res = http.get('https://quickpizza.grafana.com/');
   check(res, {
     'is status 200': (r) => r.status === 200,
   });
@@ -43,26 +43,26 @@ import { check } from 'k6';
 import http from 'k6/http';
 
 export default function () {
-  const res = http.get('http://test.k6.io/');
+  const res = http.get('https://quickpizza.grafana.com/');
   check(res, {
     'verify homepage text': (r) =>
-      r.body.includes('Collection of simple web-pages suitable for load testing'),
+      r.body.includes('<title>QuickPizza</title>'),
   });
 }
 ```
 
-## Check for response body size
+## Check for response body content
 
-To verify the size of the response body, you can use a check like this:
+To verify that the response body contains content, you can use a check like this:
 
 ```javascript
 import { check } from 'k6';
 import http from 'k6/http';
 
 export default function () {
-  const res = http.get('http://test.k6.io/');
+  const res = http.get('https://quickpizza.grafana.com/');
   check(res, {
-    'body size is 11,105 bytes': (r) => r.body.length == 11105,
+    'body is not empty': (r) => r.body.length > 0,
   });
 }
 ```
@@ -95,10 +95,10 @@ import { check } from 'k6';
 import http from 'k6/http';
 
 export default function () {
-  const res = http.get('http://test.k6.io/');
+  const res = http.get('https://quickpizza.grafana.com/');
   check(res, {
     'is status 200': (r) => r.status === 200,
-    'body size is 11,105 bytes': (r) => r.body.length == 11105,
+    'body is not empty': (r) => r.body.length > 0,
   });
 }
 ```
@@ -110,7 +110,7 @@ $ k6 run checks.js
 
   ...
     ✓ is status 200
-    ✓ body size is 11,105 bytes
+    ✓ body is not empty
 
   ...
   checks_total.......................: 2       2.34/s
